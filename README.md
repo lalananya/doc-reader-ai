@@ -67,8 +67,36 @@ data { documentId and storage location}
 And after this PostgreSQL status changes from PROCESSING to COMPLETED.
 
 
+** Chunking - 
 
-......to be continued
+is important, because if we sent unchunked data as in 200 page document to LLM, for every question asked, it would be inefficient, because
+it increases the inference cost
+it increases response latency
+it consumes a lot of token
+the model may loose focus on relevant information
+
+So whenever you feel the LLM is not answering properly or takes up a lot of time, you might need to check the chunking process or optimise it, and also retreival.
+
+While chunking we prefer overlap, because Overlapping token preserve continuity between chunks.
+Suppose an important sentence starts at the end of Chunk 1 and continues into Chunk 2, without overlap the context would be lost
+
+** Embeddings -
+
+Suppose we have this text:
+The company generated revenue of ₹500 crore in FY2025. [ a chunked text]
+
+Sentence Transformers, converts it into a vector : E(text) = [0.12, 0.45, -0.21, 0.78, \ldots]
+something like this !, sort of like a parsed text, as we as engineers are more aware of parsing !
+Embeddings are the numerical representations of the semantics meaning !
+
+This vector represents the semantic meaning of the text.
+We store the vector in FAISS ( which is a vector database ), You might have read somewhere about indexing 
+when it comes to DB, and why we do it ?
+Becasue FAISS indexes these numerical vectors for similarity search [ More about it later !]
 
 
 
+
+
+
+..... to be continued
